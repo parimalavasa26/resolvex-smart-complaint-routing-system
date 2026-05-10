@@ -23,7 +23,12 @@ app.use(express.urlencoded({ extended: true }));
 
 // ─── Routes ──────────────────────────────────────────────────────────────────
 const apiRoutes = require('./routes/api');
+const authRoutes = require('./routes/authRoutes');
+const emergencyRoutes = require('./routes/emergencyRoutes');
+
 app.use('/api', apiRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/emergency', emergencyRoutes);
 
 // ─── 404 Fallback ─────────────────────────────────────────────────────────────
 app.use((req, res) => {
